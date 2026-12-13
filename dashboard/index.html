@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-Token Observatory — protocols with no token on record, ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="scope" aria-hidden="true"></span> Pre-Token Observatory</div>
+  <div class="topmeta" id="topmeta">loading snapshot…</div>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <h1>Which protocols are still<br>waiting on a token?</h1>
+    <p class="lede">Every protocol in the sealed DefiLlama snapshot that <strong>records no token</strong>
+    and is not a wrapped, staked or bridged product of one that trades — ranked by what a launch
+    would be worth if its record stayed as it is, with a concrete plan to farm each one.</p>
+    <p class="formula" id="formula"></p>
+    <div class="stats" id="stats"></div>
+  </div>
+  <figure class="sky">
+    <figcaption>Implied value vs. time tracked with no token — each dot is a protocol, click one</figcaption>
+    <div id="scatter"></div>
+    <div class="legend" id="legend"></div>
+  </figure>
+</section>
+
+<section class="controls" aria-label="Filter the board">
+  <label>Search<input id="q" type="search" placeholder="name, category or chain"></label>
+  <label>Category<select id="cat"></select></label>
+  <label>Chain<select id="chain"></select></label>
+  <label>Set<select id="tier">
+    <option value="all">Whole board</option>
+    <option value="watchlist">Watchlist (≥ $50M)</option>
+    <option value="early">Early radar (&lt; $50M)</option>
+  </select></label>
+  <label>Sort by<select id="sort">
+    <option value="rank">Implied value</option>
+    <option value="tvl">TVL</option>
+    <option value="momentum">7-day momentum</option>
+    <option value="age">Longest without a token</option>
+  </select></label>
+  <div class="shown" id="shown"></div>
+</section>
+
+<main class="layout">
+  <section class="board" aria-label="Ranked board">
+    <table>
+      <thead><tr>
+        <th class="num">#</th><th>Protocol</th><th class="num">TVL</th>
+        <th class="num">7d</th><th class="num">Age</th>
+        <th>Implied launch value</th><th class="num">Conf.</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches those filters. Loosen one and the sky fills again.</p>
+  </section>
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<section class="method" id="method"></section>
+<section class="live" id="live"></section>
+
+<footer>
+  <p>“Records no token” is DefiLlama's record, not proof a token does not exist. Implied value is this
+  board's model claim, never a promise and never make.fun's. Farming carries smart-contract, counterparty
+  and depeg risk; size positions so they justify themselves even if no launch ever happens.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
